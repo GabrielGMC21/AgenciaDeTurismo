@@ -1,0 +1,45 @@
+﻿@model AgenciaDeTurismo.Models.Reserva
+
+@{
+    ViewData["Title"] = "Detalhes da Reserva";
+}
+
+<h1>Detalhes da Reserva</h1>
+
+<div>
+    <h4>Informações da Reserva</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Nome da Reserva
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.NomeReserva)
+        </dd>
+        <dt class = "col-sm-2">
+            Pacote Turístico
+        </dt>
+        <dd class = "col-sm-10">
+            <a asp-controller="PacoteTuristicos" asp-action="Details" asp-route-id="@Model.PacoteTuristico?.Id">@Html.DisplayFor(model => model.PacoteTuristico.Titulo)</a>
+        </dd>
+        @if (Model.Cliente != null)
+        {
+            <dt class = "col-sm-2">
+                Cliente
+            </dt>
+            <dd class = "col-sm-10">
+                <a asp-controller="Clientes" asp-action="Details" asp-route-id="@Model.Cliente.Id">@Model.Cliente.Nome</a>
+            </dd>
+        }
+        <dt class = "col-sm-2">
+            Data da Reserva
+        </dt>
+        <dd class = "col-sm-10">
+            @Model.DataReserva.ToString("dd/MM/yyyy HH:mm")
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Editar</a> |
+    <a asp-action="Index">Voltar</a>
+</div>

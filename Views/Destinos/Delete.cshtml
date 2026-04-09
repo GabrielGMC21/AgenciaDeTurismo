@@ -1,0 +1,36 @@
+﻿@model AgenciaDeTurismo.Models.Destino
+
+@{
+    ViewData["Title"] = "Deletar Destino";
+}
+
+<h1>Deletar Destino</h1>
+
+<div class="alert alert-warning" role="alert">
+    <h4 class="alert-heading">Confirmar Deleção</h4>
+    <p>Tem certeza que deseja deletar este destino? Esta ação não pode ser desfeita.</p>
+</div>
+<div>
+    <h4>@Model.Nome</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Nome
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Nome)
+        </dd>
+        <dt class = "col-sm-2">
+            País
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Pais)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Deletar" class="btn btn-danger" /> |
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

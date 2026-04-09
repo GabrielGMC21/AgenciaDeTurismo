@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Simular Log";
+}
+
+<h1>Simular Log</h1>
+<hr />
+
+<div class="col-md-4">
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label">Mensagem para logar:</label>
+            <input type="text" name="message" class="form-control" placeholder="Digite a mensagem" />
+        </div>
+        <button type="submit" class="btn btn-primary">Simular</button>
+    </form>
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <div class="mt-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Resultado</h5>
+                <p><strong>Mensagem logada:</strong> @ViewBag.Message</p>
+            </div>
+        </div>
+    </div>
+}

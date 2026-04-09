@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AgenciaDeTurismo</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AgenciaDeTurismo.styles.css" asp-append-version="true" />
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom shadow-sm mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">AgenciaDeTurismo</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="parte1DropDown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Parte1
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="parte1DropDown">
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Parte1" asp-action="CalcularDesconto">Calcular Desconto</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Parte1" asp-action="SimularLog">Simulador de log</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Parte1" asp-action="SimularValorReserva">Simular Valor da Reserva</a></li>
+                            </ul>
+                        </li>
+                         <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="parte2DropDown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Parte2
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="parte2DropDown">
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Parte2" asp-action="CreatePacoteTuristico">Criar Pacote Turístico</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Parte2" asp-action="CreateReserva">Criar Reserva</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Parte2" asp-action="PacoteTuristicoDetails">Detalhes do Pacote Turístico</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Parte2" asp-action="ViewNotes">Ver Notas</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="gerenciamentoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Gerenciamento
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="gerenciamentoDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Destinos" asp-action="Index">Destinos</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="PacoteTuristicos" asp-action="Index">Pacotes Turísticos</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Reservas" asp-action="Index">Reservas</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacidade</a>
+                        </li>
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted mt-5 py-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <small>&copy; 2026 - AgenciaDeTurismo. Todos os direitos reservados.</small>
+                </div>
+                <div class="col-md-6 text-end">
+                    <small><a asp-area="" asp-controller="Home" asp-action="Privacy">Política de Privacidade</a></small>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

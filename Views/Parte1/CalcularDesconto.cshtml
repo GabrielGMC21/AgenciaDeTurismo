@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Calcular Desconto";
+}
+
+<h1>Calcular Desconto</h1>
+<hr />
+
+<div class="col-md-4">
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label">Valor do pacote:</label>
+            <input type="number" step="0.01" name="valorInput" class="form-control" placeholder="Digite o valor do pacote" />
+        </div>
+        <button type="submit" class="btn btn-primary">Calcular</button>
+    </form>
+</div>
+
+@if (ViewBag.ValorComDesconto != null)
+{
+    <div class="mt-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Resultado</h5>
+                <p><strong>Valor informado:</strong> R$ @ViewBag.ValorEntrada.ToString("N2")</p>
+                <p><strong>Valor com desconto:</strong> R$ @ViewBag.ValorComDesconto.ToString("N2")</p>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,52 @@
+﻿@model AgenciaDeTurismo.Models.PacoteTuristico
+
+@{
+    ViewData["Title"] = "Detalhes do Pacote Turístico";
+}
+
+<h1>Detalhes do Pacote Turístico</h1>
+
+<div>
+    <h4>@Model.Titulo</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Título
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Titulo)
+        </dd>
+        <dt class = "col-sm-2">
+            Data de Início
+        </dt>
+        <dd class = "col-sm-10">
+            @Model.DataInicio.ToString("dd/MM/yyyy")
+        </dd>
+        <dt class = "col-sm-2">
+            Capacidade Máxima
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CapacidadeMaxima) pessoas
+        </dd>
+        <dt class = "col-sm-2">
+            Preço
+        </dt>
+        <dd class = "col-sm-10">
+            <strong>@Model.Preco.ToString("C", new System.Globalization.CultureInfo("pt-BR"))</strong>
+        </dd>
+    </dl>
+    @if (Model.Destinos.Any())
+    {
+        <h5>Destinos Inclusos</h5>
+        <ul class="list-group">
+            @foreach (var destino in Model.Destinos)
+            {
+                <li class="list-group-item">@destino.Nome - @destino.Pais</li>
+            }
+        </ul>
+    }
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Editar</a> |
+    <a asp-action="Index">Voltar</a>
+</div>

@@ -1,0 +1,67 @@
+﻿@model AgenciaDeTurismo.Models.PacoteTuristico
+
+@{
+    ViewData["Title"] = "Editar Pacote Turístico";
+}
+
+<h1>Editar Pacote Turístico</h1>
+
+<h4>Informações do Pacote</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="Titulo" class="control-label">Título do Pacote</label>
+                <input asp-for="Titulo" class="form-control" />
+                <span asp-validation-for="Titulo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DataInicio" class="control-label">Data de Início</label>
+                <input asp-for="DataInicio" class="form-control" type="datetime-local" />
+                <span asp-validation-for="DataInicio" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CapacidadeMaxima" class="control-label">Capacidade Máxima (pessoas)</label>
+                <input asp-for="CapacidadeMaxima" class="form-control" type="number" />
+                <span asp-validation-for="CapacidadeMaxima" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Preco" class="control-label">Preço (R$)</label>
+                <input asp-for="Preco" class="form-control" type="number" step="0.01" />
+                <span asp-validation-for="Preco" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label for="DestinosIds" class="control-label">Destinos do Pacote</label>
+                <select id="DestinosIds" name="DestinosIds" class="form-control tom-select" multiple placeholder="Selecione os destinos...">
+                    @foreach (var destino in (IEnumerable<SelectListItem>)ViewBag.Destinos)
+                    {
+                        <option value="@destino.Value" selected="@destino.Selected">@destino.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Salvar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Voltar</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        new TomSelect("#DestinosIds", {
+            plugins: {
+                remove_button: {
+                    title: 'Remover esta seleção'
+                }
+            }
+        });
+    </script>
+}

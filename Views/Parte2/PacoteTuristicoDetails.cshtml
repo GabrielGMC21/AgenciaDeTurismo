@@ -1,0 +1,85 @@
+@model AgenciaDeTurismo.Models.PacoteTuristico
+
+@{
+    ViewData["Title"] = "Detalhes do Pacote Turístico";
+}
+
+<h1>Detalhes do Pacote Turístico</h1>
+<hr />
+
+@if (ViewBag.ErroSemId == true)
+{
+    <div role="alert">
+        <h4 class="alert-heading">ID não fornecido</h4>
+        <p>
+            Para visualizar os detalhes de um pacote turístico, é necessário informar o ID do pacote na URL.
+        </p>
+        <p class="mb-0">
+            Exemplo: /Parte2/PacoteTuristicoDetails/1
+        </p>
+        <hr />
+    </div>
+}
+else if (Model != null)
+{
+    <div class="card">
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <h5 class="card-title">@Model.Titulo</h5>
+                    <p><strong>ID:</strong> @Model.Id</p>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <p>
+                        <strong>Data de Início:</strong>
+                        @Model.DataInicio.ToString("dd/MM/yyyy HH:mm")
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <p>
+                        <strong>Capacidade Máxima:</strong>
+                        @Model.CapacidadeMaxima pessoas
+                    </p>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <p>
+                        <strong>Preço:</strong>
+                        R$ @Model.Preco.ToString("N2")
+                    </p>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <strong>Destinos Inclusos:</strong>
+                    @if (Model.Destinos != null && Model.Destinos.Count > 0)
+                    {
+                        <ul class="mt-2">
+                            @foreach (var destino in Model.Destinos)
+                            {
+                                <li>
+                                    <strong>@destino.Nome</strong> - @destino.Pais
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-muted">Nenhum destino associado</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="CreatePacoteTuristico" class="btn btn-secondary">Criar Novo Pacote</a>
+        <a asp-action="ViewNotes" class="btn btn-secondary">Voltar</a>
+    </div>
+}

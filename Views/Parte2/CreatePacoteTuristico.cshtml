@@ -1,0 +1,93 @@
+@model AgenciaDeTurismo.Models.PacoteTuristico
+
+@{
+    ViewData["Title"] = "Criar Pacote Turístico";
+}
+
+<h1>Criar Pacote Turístico</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <h3>Formulário</h3>
+        <form asp-action="CreatePacoteTuristico" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="mb-3">
+                <label asp-for="Titulo" class="form-label">Título do Pacote</label>
+                <input asp-for="Titulo" class="form-control" placeholder="Mínimo 3 caracteres" />
+                <span asp-validation-for="Titulo" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DataInicio" class="form-label">Data de Início</label>
+                <input asp-for="DataInicio" type="datetime-local" class="form-control" />
+                <span asp-validation-for="DataInicio" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CapacidadeMaxima" class="form-label">Capacidade Máxima (pessoas)</label>
+                <input asp-for="CapacidadeMaxima" type="number" class="form-control" />
+                <span asp-validation-for="CapacidadeMaxima" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Preco" class="form-label">Preço (R$)</label>
+                <input asp-for="Preco" type="number" step="0.01" class="form-control" />
+                <span asp-validation-for="Preco" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label for="DestinosIds" class="form-label">Destinos do Pacote</label>
+                <select id="DestinosIds" name="DestinosIds" class="form-control tom-select" multiple placeholder="Selecione os destinos...">
+                    @foreach (var destino in (IEnumerable<SelectListItem>)ViewBag.Destinos ?? new List<SelectListItem>())
+                    {
+                        <option value="@destino.Value">@destino.Text</option>
+                    }
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Criar Pacote</button>
+            <a asp-action="CreatePacoteTuristico" class="btn btn-secondary">Limpar</a>
+        </form>
+    </div>
+
+    @if (ViewBag.CreatedPacote != null)
+    {
+        <div class="col-md-6">
+            <h3>Pacote Criado</h3>
+            <div class="card">
+                <div class="card-body">
+                    <p><strong>ID:</strong> @ViewBag.CreatedPacote.Id</p>
+                    <p><strong>Título:</strong> @ViewBag.CreatedPacote.Titulo</p>
+                    <p><strong>Data de Início:</strong> @ViewBag.CreatedPacote.DataInicio.ToString("dd/MM/yyyy HH:mm")</p>
+                    <p><strong>Capacidade Máxima:</strong> @ViewBag.CreatedPacote.CapacidadeMaxima pessoas</p>
+                    <p><strong>Preço:</strong> R$ @ViewBag.CreatedPacote.Preco.ToString("F2")</p>
+                    @if (ViewBag.CreatedPacote.Destinos.Count > 0)
+                    {
+                        <p><strong>Destinos:</strong></p>
+                        <ul>
+                            @foreach (var destino in ViewBag.CreatedPacote.Destinos)
+                            {
+                                <li>@destino.Nome</li>
+                            }
+                        </ul>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        new TomSelect("#DestinosIds", {
+            plugins: {
+                remove_button: {
+                    title: 'Remover esta seleção'
+                }
+            }
+        });
+    </script>
+}

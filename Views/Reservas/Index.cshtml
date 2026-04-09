@@ -1,0 +1,47 @@
+﻿@model IEnumerable<AgenciaDeTurismo.Models.Reserva>
+
+@{
+    ViewData["Title"] = "Reservas";
+}
+
+<h1>Reservas</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nova Reserva</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Nome da Reserva
+            </th>
+            <th>
+                Pacote Turístico
+            </th>
+            <th>
+                Data da Reserva
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NomeReserva)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PacoteTuristico.Titulo)
+            </td>
+            <td>
+                @item.DataReserva.ToString("dd/MM/yyyy HH:mm")
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Detalhes</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Deletar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
